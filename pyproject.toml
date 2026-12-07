@@ -1,6 +1,6 @@
 [project]
 name = "tinyworld"
-version = "0.1.0"
+version = "0.0.1"
 description = "Description"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -21,14 +21,12 @@ Repository = "https://github.com/josephbarbierdarnal/tinyworld"
 
 [dependency-groups]
 dev = [
-  "coverage>=7.9.1",
-  "genbadge>=1.1.2",
-  "mkdocs-material>=9.6.9",
   "mkdocstrings-python>=1.16.5",
   "prek>=0.3.2",
+  "pyrefly>=1.5.2",
   "pytest>=8.3.5",
   "ruff>=0.11.13",
-  "ty>=0.0.15",
+  "ty>=1.2.0",
   "zensical>=0.0.67",
 ]
 
