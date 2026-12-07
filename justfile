@@ -4,7 +4,7 @@ init:
     uv run pre-commit install
 
 coverage:
-    uv run coverage run --source=package_name -m pytest
+    uv run coverage run --source=tinyworld -m pytest
     uv run coverage report -m
     uv run coverage xml
     uv run genbadge coverage -i coverage.xml

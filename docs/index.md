@@ -14,7 +14,7 @@ A python package template that contains everything you need to:
 
 ```
 root/
-├── package_name/             - Main package directory
+├── tinyworld/             - Main package directory
 │   ├── __init__.py
 │   └── main.py/
 ├── tests/                    - Unit tests
@@ -58,17 +58,17 @@ You'll need the following to use this template:
 - Click on `Use this template` and `Create a new repository`
 - Clone your repo
 
-```bash
-git clone https://github.com/your_name/package_name.git
+``` bash
+git clone https://github.com/josephbarbierdarnal/tinyworld.git
 ```
 
 <br>
 
 ### Replace with your package info
 
-- Replace **all** `your_name` with your GitHub username or organization
-- Replace **all** `package_name` with your actual package
-- Rename the `package_name` directory with your actual package
+- Replace **all** `josephbarbierdarnal` with your GitHub username or organization
+- Replace **all** `tinyworld` with your actual package
+- Rename the `tinyworld` directory with your actual package
 - Replace info in `pyproject.toml`
 - Change the `LICENSE` file to your actual license (optional)
 
@@ -76,7 +76,7 @@ git clone https://github.com/your_name/package_name.git
 
 ### Initialize the project
 
-```bash
+``` bash
 just init
 ```
 
@@ -84,13 +84,13 @@ just init
 
 ### Run tests
 
-```bash
+``` bash
 just test
 ```
 
 To generate a code coverage badge and see your code coverage, run:
 
-```bash
+``` bash
 just coverage
 ```
 
@@ -104,7 +104,7 @@ You only have to set up [GitHub Pages](https://pages.github.com/) to the `gh-pag
 
 - Preview locally:
 
-```bash
+``` bash
 just preview
 ```
 
@@ -116,7 +116,7 @@ The footer of the documentation website is defined in `overrides/partials/footer
 
 In `docs/stylesheets/style.css`, change the color value to change the overall style of site:
 
-```css
+``` css
 :root {
   --primary-color: #0096c7;
 }
@@ -129,16 +129,16 @@ In `docs/stylesheets/style.css`, change the color value to change the overall st
 New PyPI releases are made via 2 scripts:
 
 - `release.sh`
-  - When you run `./release.sh 1.0.0` (to release the 1.0.0 version, for instance), it will commit, tag that commit and push.
+- When you run `./release.sh 1.0.0` (to release the 1.0.0 version, for instance), it will commit, tag that commit and push.
 
 - `.github/workflows/pypi.yml`
-  - When a git tag matching `v1.2.3` format is pushed, it will make a new PyPI release (in short).
+- When a git tag matching `v1.2.3` format is pushed, it will make a new PyPI release (in short).
 
 This relies on [trusted publishing](https://docs.pypi.org/trusted-publishers/), which you need to configure. This step is important (on security aspects), so make sure you understand what is happening. Feel free to spend some time reading the scripts and the official documentation.
 
 Since the distribution of new versions is reserved for a few people, feel free to remove it from the git tracker with:
 
-```bash
+``` bash
 git rm --cached release.sh
 ```
 

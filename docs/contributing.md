@@ -1,10 +1,10 @@
 Any kind of contribution is more than welcomed! There are several ways you can contribute:
 
-- Opening [GitHub issues](https://github.com/your_name/package_name/issues) to list the bugs you've found
+- Opening [GitHub issues](https://github.com/josephbarbierdarnal/tinyworld/issues) to list the bugs you've found
 - Implementation of new features or resolution of existing bugs
 - Enhancing the documentation
 
-## How `package_name` works
+## How `tinyworld` works
 
 Here's how it works:
 
@@ -16,21 +16,21 @@ Here's how it works:
 
 - Clone your forked repository to your local machine (ensure you have [Git installed](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)):
 
-```bash
-git clone https://github.com/github_user_name/package_name.git
-cd package_name
-git remote add upstream https://github.com/your_name/package_name.git
+``` bash
+git clone https://github.com/github_user_name/tinyworld.git
+cd tinyworld
+git remote add upstream https://github.com/josephbarbierdarnal/tinyworld.git
 ```
 
 - Create a new branch:
 
-```bash
+``` bash
 git checkout -b my-feature
 ```
 
 - Set up your Python environment (ensure you have [uv installed](https://docs.astral.sh/uv/getting-started/installation/)):
 
-```bash
+``` bash
 uv sync --all-extras --dev
 uv pip install -e .
 ```
@@ -43,13 +43,13 @@ You can now make changes to the package and start coding!
 
 - Test that everything works correctly by running:
 
-```bash
+``` bash
 uv run pytest
 ```
 
 ### Preview documentation locally
 
-```bash
+``` bash
 uv run mkdocs serve
 ```
 
@@ -57,7 +57,7 @@ uv run mkdocs serve
 
 - Commit and push your changes:
 
-```bash
+``` bash
 git add -A
 git commit -m "description of what you did"
 git push
@@ -65,6 +65,6 @@ git push
 
 - Navigate to your fork on GitHub and click the "Compare & pull request" button to open a new pull request.
 
-Congrats! Once your PR is merged, it will be part of `package_name`.
+Congrats! Once your PR is merged, it will be part of `tinyworld`.
 
 <br>

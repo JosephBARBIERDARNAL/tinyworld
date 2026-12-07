@@ -14,7 +14,7 @@ A python package template that contains everything you need to:
 
 ```
 root/
-├── package_name/             - Main package directory
+├── tinyworld/             - Main package directory
 │   ├── __init__.py
 │   └── main.py/
 ├── tests/                    - Unit tests
@@ -58,16 +58,16 @@ You'll need the following to use this template:
 - Clone your repo
 
 ```bash
-git clone https://github.com/your_name/package_name.git
+git clone https://github.com/josephbarbierdarnal/tinyworld.git
 ```
 
 <br>
 
 ### Replace with your package info
 
-- Replace **all** `your_name` with your GitHub username or organization
-- Replace **all** `package_name` with your actual package
-- Rename the `package_name` directory with your actual package
+- Replace **all** `josephbarbierdarnal` with your GitHub username or organization
+- Replace **all** `tinyworld` with your actual package
+- Rename the `tinyworld` directory with your actual package
 - Replace info in `pyproject.toml`
 - Change the `LICENSE` file to your actual license (optional)
 
