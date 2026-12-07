@@ -1,0 +1,263 @@
+{
+  "cutter": {
+    "idle": {
+      "frames": 24,
+      "fps": 12.0,
+      "loop": true,
+      "sha256": "c3f24ee70afb938ccd7ac5a11c2d2b9323b769d8013953b9389b8392093bdbfe",
+      "sheet_sha256": "b67b762a08a8b24a843ed77fd85693eea04162d5dd038e3341acc028996f0c90",
+      "sheet_size": [
+        2304,
+        65
+      ]
+    },
+    "walk": {
+      "frames": 12,
+      "fps": 20.0,
+      "loop": true,
+      "sha256": "b7f4e452d25769320858777e6bf72175e15a68018c212c3309ba8dadf817357b",
+      "sheet_sha256": "38b4bec0e67d0b0778a9c8b272095afc7f03c33b70b0d1bb37adcbaf6e73d339",
+      "sheet_size": [
+        1224,
+        65
+      ]
+    },
+    "attack": {
+      "frames": 10,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "4792c8fc79bd77fc6a46ae414f6e759a125576a167c5c1eaf1ccdb54b4d6e045",
+      "sheet_sha256": "21361748b637209a25623b795d529c520d58c951ca446675a950b061c541f8e9",
+      "sheet_size": [
+        1420,
+        65
+      ]
+    },
+    "lunge": {
+      "frames": 12,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "1d9ab2d023ab61ec26a861ad811421d8d3dde6e0ab0a3c0eee29138de8c7eed9",
+      "sheet_sha256": "b366919974a95adc19fa6e952194517031924cd2e44a5fee282320b27075c141",
+      "sheet_size": [
+        1872,
+        65
+      ]
+    },
+    "jump": {
+      "frames": 4,
+      "fps": 16.0,
+      "loop": false,
+      "sha256": "7129625b06247aa5235e855c27bdb4bfe49b54c2b967466b2c259a91be2cf8a7",
+      "sheet_sha256": "df4034d5e3ce07c3bf35ef7eca45b37e845d63f00cfd0429a8cec4f71ddcb375",
+      "sheet_size": [
+        360,
+        65
+      ]
+    },
+    "fall": {
+      "frames": 4,
+      "fps": 16.0,
+      "loop": true,
+      "sha256": "afd108394c342c417d8a09a0a7b478f987e52e2b609d761048f6e733e319c45b",
+      "sheet_sha256": "9cdd9578aab48a213a2731ef8ce9103761e4b8e125bb0e62f8a5485d957d2017",
+      "sheet_size": [
+        392,
+        65
+      ]
+    },
+    "hurt": {
+      "frames": 5,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "885c4fcc47a686e231ab8ccec20a05f806d65540a7acb635c0064383b6cd9846",
+      "sheet_sha256": "092bf9b054fb3cf60c402d6f432475dadca293bf5174f122e77569d6ec27926e",
+      "sheet_size": [
+        480,
+        65
+      ]
+    },
+    "dead": {
+      "frames": 8,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "cb46849c351b540b10658a6c50afa3076ed4533579160b899e98f137238aabf8",
+      "sheet_sha256": "3bc9418ea02caaaf4c0cf212c77d3bcf2df2c05ea8c0ce736c26c98ff077de17",
+      "sheet_size": [
+        128,
+        65
+      ]
+    }
+  },
+  "riveter": {
+    "idle": {
+      "frames": 24,
+      "fps": 12.0,
+      "loop": true,
+      "sha256": "3f049609ec18e8327c8eb41ac22e7c8ded4df4352176064110d2ab22a0ae9d5d",
+      "sheet_sha256": "cde65c9c3b5b8cf2337f282ca8b9fb0dbd273808a05216bd7558de19a75bdeb0",
+      "sheet_size": [
+        1920,
+        78
+      ]
+    },
+    "walk": {
+      "frames": 16,
+      "fps": 20.0,
+      "loop": true,
+      "sha256": "3393f4c0bf62217a140f5e32b90789db610c4222bba0e600d2f622b9902a7c57",
+      "sheet_sha256": "57defe5c26be441b18694ddbaab3c413107543c009feb6fdab39ce1fd804278f",
+      "sheet_size": [
+        1280,
+        78
+      ]
+    },
+    "attack": {
+      "frames": 12,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "169743e58c012c303241dc61eff1b2a0d7474eb57e0a484852831c40a44d89cd",
+      "sheet_sha256": "6a539b6a4f768d2e255078123c7add1dbb8b1771d039678e8ae3ead355fc53dc",
+      "sheet_size": [
+        1056,
+        78
+      ]
+    },
+    "hurt": {
+      "frames": 5,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "0598a37bfed622a921fdf79600a8d02e9988153ca18fcdd3a4f736f5693867ad",
+      "sheet_sha256": "938339619639eea895c4786270415a6f5047461389b3e69b31a6df25c9427631",
+      "sheet_size": [
+        400,
+        78
+      ]
+    },
+    "dead": {
+      "frames": 8,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "b3f29f3a4219e8d72cf92303a58dbcb2f755ab316d6f3de9f343453b69b9d600",
+      "sheet_sha256": "50a5959cc99c18483f3663a67516294331219dff33c16ae33242b90d57e8c567",
+      "sheet_size": [
+        160,
+        78
+      ]
+    }
+  },
+  "hauler": {
+    "idle": {
+      "frames": 24,
+      "fps": 12.0,
+      "loop": true,
+      "sha256": "cd095cbc07a92a760b8d1f1a1c4f5275a6d57b7409c4b4d0b8aa10559ecd4e27",
+      "sheet_sha256": "b68e69e1ee699bc4e9ef1632b0d85e56a9f236237bb9b79e8a74fddbe0828f40",
+      "sheet_size": [
+        2064,
+        78
+      ]
+    },
+    "walk": {
+      "frames": 16,
+      "fps": 12.0,
+      "loop": true,
+      "sha256": "9f5bd294f635cade06c08172b3f4e8be66c282ceecacdf85ef39ed3315c9ea5e",
+      "sheet_sha256": "dce35c51b7981c9284ec4aa843d3790c80af8ec0a5e5ea6e7a5beed245cb0db0",
+      "sheet_size": [
+        1376,
+        78
+      ]
+    },
+    "attack": {
+      "frames": 16,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "a2fa77377d844602c8717a3bda4554aacff1b5fc1bdc10d33b31163eb70a15d2",
+      "sheet_sha256": "882e6ddc74719b92179b3368819d2680ac7819812aebbfaf1acbe2b7af2d8c9e",
+      "sheet_size": [
+        1440,
+        78
+      ]
+    },
+    "hurt": {
+      "frames": 5,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "d1cffda8d633be1e61670aee10946ad80eeb3302833167ef569f9fae35eb3710",
+      "sheet_sha256": "9e591aa2650c14b03e62a7a38dc9e74f401ab4fbfa2a5947bc6519443555040d",
+      "sheet_size": [
+        430,
+        78
+      ]
+    },
+    "dead": {
+      "frames": 8,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "e2d18401f44b7a8b97b24b9c6a8b9ea3b62cdcc6fd473fb566bd6171b369c954",
+      "sheet_sha256": "4b7a1fdfa17ffedcc08bfa7b10df485b518c4bfeaa67d1ccad3ac4c62ef54287",
+      "sheet_size": [
+        160,
+        78
+      ]
+    }
+  },
+  "welder": {
+    "idle": {
+      "frames": 24,
+      "fps": 12.0,
+      "loop": true,
+      "sha256": "043af31a358645e25703f0b3f93c760cc351a7ef61dd0619af92ef6572c0532c",
+      "sheet_sha256": "0470ccd5d4ef648f8d848ddccefa3c7e068194eed8e66079aa6bf7eda6aa02c8",
+      "sheet_size": [
+        2496,
+        67
+      ]
+    },
+    "walk": {
+      "frames": 16,
+      "fps": 12.0,
+      "loop": true,
+      "sha256": "fedbe5424fd5e8385ee5d4739c36b5af45adc0155bfb87444163f41e59ce68e3",
+      "sheet_sha256": "09bf29bee9aba65d7122bb71ff793659875c996c3f4f7c620f98d96dfedce531",
+      "sheet_size": [
+        1664,
+        67
+      ]
+    },
+    "attack": {
+      "frames": 16,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "ab3d7ddacfe21ba697b1194cd95425da9e953b821b258b5d5367f514be12f1c2",
+      "sheet_sha256": "66d5ba697af9d47dc99fb4378d7ae07cad19475379397fb7ec63fb5606ec64a7",
+      "sheet_size": [
+        1792,
+        67
+      ]
+    },
+    "hurt": {
+      "frames": 5,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "c4f16450e983a6b79e0b9be5cff596d638fff5ceff6070cbf47db6a91c907c2c",
+      "sheet_sha256": "6ff00818e397c59d9c795a5bf2a8278e8269f11d6994ee224e4cb53aebb11534",
+      "sheet_size": [
+        520,
+        67
+      ]
+    },
+    "dead": {
+      "frames": 8,
+      "fps": 24.0,
+      "loop": false,
+      "sha256": "e3e854a41087a2a4491ca666db282a5c3e910ff0607cbf52c3dfc67aa1c0760e",
+      "sheet_sha256": "06b756dec0493b969362ccce119b305ac1f8ebab62d590b10d43c2ebbd083a0c",
+      "sheet_size": [
+        128,
+        67
+      ]
+    }
+  }
+}

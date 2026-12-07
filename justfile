@@ -15,4 +15,4 @@ preview:
     uv run --locked zensical serve
 
 test:
-    uv run --locked pytest
+    uv run --locked python -m pytest

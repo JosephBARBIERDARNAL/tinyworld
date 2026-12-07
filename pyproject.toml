@@ -11,7 +11,10 @@ authors = [
 ]
 keywords = ["animation", "art", "pixel", "procedural"]
 classifiers = ["Development Status :: 3 - Alpha", "Operating System :: OS Independent", "Programming Language :: Python :: 3"]
-dependencies = []
+dependencies = [
+    "numpy>=1.26",
+    "pillow>=10",
+]
 
 [project.urls]
 Documentation = "https://josephbarbierdarnal.github.io/tinyworld/"
@@ -20,6 +23,7 @@ Issues = "https://github.com/josephbarbierdarnal/tinyworld/issues"
 Repository = "https://github.com/josephbarbierdarnal/tinyworld"
 
 [dependency-groups]
+test = ["pytest>=8.3.5"]
 dev = [
   "mkdocstrings-python>=1.16.5",
   "prek>=0.3.2",
@@ -34,8 +38,9 @@ dev = [
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.pyrefly]
+project-includes = ["tinyworld"]
+python-version = "3.11"
 
 [tool.ruff]
 target-version = "py311"
@@ -43,6 +48,8 @@ target-version = "py311"
 [tool.ty.environment]
 python-version = "3.11"
 
-[tool.pyrefly]
-project-includes = ["src"]
-python-version = "3.11"
+[tool.setuptools.packages.find]
+include = ["tinyworld*"]
+
+[tool.setuptools.package-data]
+tinyworld = ["player.html"]

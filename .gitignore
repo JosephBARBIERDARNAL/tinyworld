@@ -24,3 +24,5 @@ site/
 *.zip
 sandbox.*
 release.sh
+
+/previews/
