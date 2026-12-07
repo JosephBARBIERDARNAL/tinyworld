@@ -1,17 +1,18 @@
 init:
     uv sync --all-groups
-    uv pip install -e .
-    uv run pre-commit install
+    uv run prek install
 
-coverage:
-    uv run coverage run --source=tinyworld -m pytest
-    uv run coverage report -m
-    uv run coverage xml
-    uv run genbadge coverage -i coverage.xml
-    rm coverage.xml
+check:
+    uv run --locked ruff check .
+    uv run --locked ruff format --check .
+    uv run --locked ty check
+    uv run --locked pyrefly check
+
+build:
+    uv build
 
 preview:
-    uv run mkdocs serve
+    uv run --locked zensical serve
 
 test:
-    uv run pytest
+    uv run --locked pytest

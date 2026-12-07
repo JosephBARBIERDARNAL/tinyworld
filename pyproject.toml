@@ -1,15 +1,15 @@
 [project]
 name = "tinyworld"
 version = "0.0.1"
-description = "Description"
+description = "Procedurally generate pixel art and animations."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [
   { name = "Joseph Barbier", email = "josephbarbierdarnal@mail.com" },
 ]
-keywords = ["a", "keywords", "list", "of"]
+keywords = ["animation", "art", "pixel", "procedural"]
 classifiers = ["Development Status :: 3 - Alpha", "Operating System :: OS Independent", "Programming Language :: Python :: 3"]
 dependencies = []
 
@@ -31,14 +31,18 @@ dev = [
 ]
 
 [build-system]
-requires = [
-  "setuptools",
-  "setuptools-scm",
-]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-packages = ["tinyworld"]
+[tool.setuptools.packages.find]
+where = ["src"]
 
-[tool.uv.sources]
-tinyworld = { workspace = true }
+[tool.ruff]
+target-version = "py311"
+
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.pyrefly]
+project-includes = ["src"]
+python-version = "3.11"

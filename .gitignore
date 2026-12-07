@@ -5,7 +5,6 @@ dist/
 wheels/
 *.egg-info
 .env
-uv.lock
 
 .venv/
 venv/
@@ -16,7 +15,11 @@ env/
 
 .DS_Store
 
-*cache*
+.ruff_cache/
+.pytest_cache/
+.ty_cache/
+.pyrefly_cache/
+site/
 
 *.zip
 sandbox.*
