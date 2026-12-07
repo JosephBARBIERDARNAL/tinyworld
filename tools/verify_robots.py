@@ -1,11 +1,10 @@
 """Compare standalone tinyworld recipes against Afterward, without editing it.
 
-Usage: uv run python tools/verify_robots.py /path/to/afterward --output /tmp/robots
+Call verify(afterward, output) from Python.
 """
 
 from __future__ import annotations
 
-import argparse
 import hashlib
 import importlib
 import json
@@ -15,13 +14,13 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-# Source checkout examples are deliberately not installed as library modules.
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from examples.robots import cutter, hauler, riveter, welder
 from examples.robots.export import export_sheets
 
 
 def verify(afterward, output):
+    """Verify all four recipes and write outputs; return original reference hashes."""
+    afterward, output = Path(afterward).resolve(), Path(output).resolve()
     sys.path.insert(0, str(afterward / "scripts/robot_concepts"))
     exporter = importlib.import_module("export")
     records = {}
@@ -76,11 +75,4 @@ def verify(afterward, output):
         )
     (output / "original-digests.json").write_text(json.dumps(records, indent=2) + "\n")
     print(f"Verified {count} original frames exactly", flush=True)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("afterward", type=Path)
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
-    verify(args.afterward.resolve(), args.output.resolve())
+    return records

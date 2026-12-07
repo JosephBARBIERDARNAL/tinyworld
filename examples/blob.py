@@ -1,7 +1,6 @@
 """A complete tinyworld asset with customizable materials and keyframed motion."""
 
 from dataclasses import dataclass
-from pathlib import Path
 
 from tinyworld import Animation, Material, Style, Timeline, key
 
@@ -33,11 +32,3 @@ def blob(material=None):
             key(0, Pose()), key(6, Pose(2), ease="inout"), key(12, Pose(), ease="inout")
         ),
     )
-
-
-if __name__ == "__main__":
-    output = Path("previews/blob")
-    output.mkdir(parents=True, exist_ok=True)
-    idle = blob()
-    idle.save_sheet(output / "idle.png")
-    idle.preview(output / "preview.html")

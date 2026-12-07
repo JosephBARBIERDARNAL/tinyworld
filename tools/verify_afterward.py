@@ -1,16 +1,15 @@
 """Verify all active Python character families using unchanged source recipes.
 
-Run: uv run python tools/verify_afterward.py /path/to/afterward --output /tmp/parity
+Call verify(afterward, output) from a guarded Python script.
 Each family runs in isolation to keep the legacy imports and canvas globals apart.
 """
 
 from __future__ import annotations
 
-import argparse
 import hashlib
 import importlib
 import json
-import subprocess
+import multiprocessing
 import sys
 from pathlib import Path
 
@@ -21,7 +20,7 @@ FAMILIES = ("robot", "monster", "quarry", "foreman", "marsh", "hero", "merchant"
 
 def snapshot(project, family, backend):
     if backend == "tinyworld":
-        from afterward_bridge import install
+        from tools.afterward_bridge import install
 
         install()
     sys.path.insert(0, str(project / f"scripts/{family}_concepts"))
@@ -116,49 +115,43 @@ def snapshot(project, family, backend):
     return records
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("afterward", type=Path)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--family", choices=FAMILIES)
-    parser.add_argument("--backend", choices=("original", "tinyworld"))
-    args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=True)
-    if args.backend:
-        records = snapshot(args.afterward.resolve(), args.family, args.backend)
-        (args.output / f"{args.family}-{args.backend}.json").write_text(
-            json.dumps(records, indent=2) + "\n"
-        )
-        return
+def _snapshot_worker(project, family, backend, output):
+    records = snapshot(project, family, backend)
+    (output / f"{family}-{backend}.json").write_text(
+        json.dumps(records, indent=2) + "\n"
+    )
+
+
+def verify(afterward, output, *, family=None):
+    """Compare character families in isolated processes and return frame counts.
+
+    Call under ``if __name__ == "__main__"`` when used in a Python script,
+    because legacy recipes need separate processes with fresh module state.
+    """
+    if family is not None and family not in FAMILIES:
+        raise ValueError(f"Unknown family: {family!r}")
+    project, output = Path(afterward).resolve(), Path(output).resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    context = multiprocessing.get_context("spawn")
     totals = {}
-    for family in (args.family,) if args.family else FAMILIES:
+    for name in (family,) if family else FAMILIES:
         for backend in ("original", "tinyworld"):
-            subprocess.run(
-                [
-                    sys.executable,
-                    __file__,
-                    str(args.afterward.resolve()),
-                    "--output",
-                    str(args.output.resolve()),
-                    "--family",
-                    family,
-                    "--backend",
-                    backend,
-                ],
-                check=True,
+            worker = context.Process(
+                target=_snapshot_worker, args=(project, name, backend, output)
             )
-        original = json.loads((args.output / f"{family}-original.json").read_text())
-        actual = json.loads((args.output / f"{family}-tinyworld.json").read_text())
+            worker.start()
+            worker.join()
+            if worker.exitcode != 0:
+                raise RuntimeError(f"{name}/{backend} verification process failed")
+        original = json.loads((output / f"{name}-original.json").read_text())
+        actual = json.loads((output / f"{name}-tinyworld.json").read_text())
         if actual != original:
-            mismatch = [name for name in original if original[name] != actual.get(name)]
-            raise AssertionError(f"Pixel mismatch in {family}: {mismatch}")
-        totals[family] = sum(len(frames) for frames in original.values())
+            mismatch = [clip for clip in original if original[clip] != actual.get(clip)]
+            raise AssertionError(f"Pixel mismatch in {name}: {mismatch}")
+        totals[name] = sum(len(frames) for frames in original.values())
         print(
-            f"PASS {family}: {totals[family]} frames match RGBA and emissive masks exactly",
+            f"PASS {name}: {totals[name]} frames match RGBA and emissive masks exactly",
             flush=True,
         )
-    (args.output / "summary.json").write_text(json.dumps(totals, indent=2) + "\n")
-
-
-if __name__ == "__main__":
-    main()
+    (output / "summary.json").write_text(json.dumps(totals, indent=2) + "\n")
+    return totals

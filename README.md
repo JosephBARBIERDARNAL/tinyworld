@@ -118,16 +118,14 @@ Metadata records cell size, frame count, FPS, looping, source size, crop offset 
 
 Four complete robots—Cutter, Riveter, Hauler and Welder—use the public API in [`examples/robots`](examples/robots). Their 23 clips reproduce all 282 original frames, emissive masks and committed normal sprite sheets exactly.
 
-```sh
-python -m examples.blob
-python -m examples.robots cutter attack --output previews/cutter
-python -m examples.robots cutter --all-clips --output previews/cutter-sheets
-```
-
-Or use a robot directly from this checkout:
+Use the examples directly from this checkout:
 
 ```python
+from examples.blob import blob
 from examples.robots import cutter
+from examples.robots.export import export_sheets
 
-cutter.animation("walk").preview()
+blob().preview()
+cutter.animation("attack").preview()
+export_sheets(cutter, "previews/cutter-sheets")  # All original cropped game sheets
 ```
