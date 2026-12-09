@@ -113,3 +113,13 @@ def test_invalid_shapes_are_reported():
     ):
         with pytest.raises(ValueError):
             draw()
+
+
+def test_negative_ambient_preserves_deep_shadow_ramps():
+    canvas = Canvas((3, 3), Style(light=(0, 0, 1), rim_strength=0))
+    material = Material(["#102030", "#405060", "#708090"], ambient=-0.2, dither=0)
+    mask = np.ones((3, 3), dtype=bool)
+    normals = np.zeros((3, 3, 3))
+    normals[2] = 0.4
+    canvas.draw(Shape(mask, normals), material, outline=False)
+    assert canvas.render().rgba[1, 1].tolist() == [16, 32, 48, 255]

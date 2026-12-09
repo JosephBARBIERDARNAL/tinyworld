@@ -18,7 +18,7 @@ def rgb(code: str) -> np.ndarray:
 
 @dataclass(frozen=True)
 class Material:
-    """A ramp of colours from shadow to highlight, and how it is cut."""
+    """A shadow-to-highlight ramp. Negative ambient deepens the shadows."""
 
     ramp: tuple[str, ...] | list[str]
     line: str | None = None
@@ -39,11 +39,11 @@ class Material:
         if (
             not all(math.isfinite(v) for v in (self.dither, self.ambient, self.gloss))
             or self.dither < 0
-            or not 0 <= self.ambient <= 1
+            or self.ambient > 1
             or not 0 <= self.gloss <= 1
         ):
             raise ValueError(
-                "dither must be nonnegative; ambient and gloss must be between 0 and 1"
+                "dither must be nonnegative; ambient must not exceed 1; gloss must be between 0 and 1"
             )
         object.__setattr__(self, "ramp", tuple(self.ramp))
         object.__setattr__(self, "_ramp", np.array([rgb(c) for c in self.ramp]))

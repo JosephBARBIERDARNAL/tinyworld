@@ -2,6 +2,8 @@
 
 Procedurally generate pixel art, animations & friends
 
+![](./example.gif)
+
 <br>
 
 ## Installation
