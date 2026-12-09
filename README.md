@@ -1,14 +1,18 @@
 # tinyworld
 
-Create consistent pixel art and animations with Python drawing functions, color ramps and poses. Export transparent sprite sheets or preview animations in your browser. Python 3.11+.
+Procedurally generate pixel art, animations & friends
 
-## Quick start
+<br>
 
-Install from this checkout:
+## Installation
 
 ```sh
-pip install .
+pip install git+https://github.com/josephbarbierdarnal/tinyworld.git
 ```
+
+<br>
+
+## Quick start
 
 ```python
 from dataclasses import dataclass
@@ -54,7 +58,11 @@ The player supports pause, frame stepping, scrubbing, zoom, speed, background co
 idle.preview("idle.html", scale=6, open_browser=False)
 ```
 
-## Draw and customize
+<br>
+
+## Features
+
+### Draw and customize
 
 Coordinates are pixels: X right, Y down. Ellipse sizes and capsule widths are **radii**; ribbon widths are full widths. Rotation uses radians. Shapes paint back to front, without antialiasing.
 
@@ -78,7 +86,7 @@ Pass materials into your drawing functions to reuse an asset with different pale
 
 For custom geometry, use `canvas.geometry` to construct shapes without drawing them, then `canvas.draw(shape, material)`. `Shape(mask, n)` accepts a boolean mask and optional normals shaped `(3, height, width)`. `canvas.paint(mask, colors, ...)` accepts RGB arrays for custom pixel patterns. `canvas.render()` returns a `Frame` with editable NumPy `rgba` and `emissive` arrays; `Frame.save()` writes a PNG. A drawing function may return a `Frame` of the same size for custom postprocessing, including partial alpha.
 
-## Animate
+### Animate
 
 `Timeline` interpolates numbers, dataclasses, tuples, lists and dictionaries. A key's easing applies **into that key**: `linear`, `in`, `out`, `inout`, `snap` or `hold`. Booleans and strings switch at the destination key. Values outside the timeline hold the nearest endpoint.
 
@@ -98,7 +106,7 @@ idle = Animation(
 
 Loop phases are `i / frames`, excluding the repeated endpoint. One-shot phases are `i / (frames - 1)`, including both endpoints; a single frame uses zero. Timelines receive frame numbers directly. With no `poses`, `draw(canvas, t)` receives the phase. Random effects should use explicit seeds for repeatable output.
 
-## Export
+### Export
 
 ```python
 idle.save_sheet(
@@ -113,19 +121,3 @@ frame.save("still.png")
 ```
 
 Metadata records cell size, frame count, FPS, looping, source size, crop offset and anchor. The emissive strip is black/white. Keep the same vertical crop and anchor across a character's clips to avoid jumps. Browser glow is a preview effect; exported sprite pixels remain unchanged. GIF previews use a solid background and have 10 ms timing precision; sprite sheets and HTML preserve the specified FPS.
-
-## Afterward examples
-
-Four complete robots—Cutter, Riveter, Hauler and Welder—use the public API in [`examples/robots`](examples/robots). Their 23 clips reproduce all 282 original frames, emissive masks and committed normal sprite sheets exactly.
-
-Use the examples directly from this checkout:
-
-```python
-from examples.blob import blob
-from examples.robots import cutter
-from examples.robots.export import export_sheets
-
-blob().preview()
-cutter.animation("attack").preview()
-export_sheets(cutter, "previews/cutter-sheets")  # All original cropped game sheets
-```

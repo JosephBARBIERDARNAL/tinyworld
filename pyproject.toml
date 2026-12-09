@@ -1,7 +1,7 @@
 [project]
 name = "tinyworld"
 version = "0.0.1"
-description = "Procedurally generate pixel art and animations."
+description = "Procedurally generate pixel art, animations & friends"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -12,8 +12,8 @@ authors = [
 keywords = ["animation", "art", "pixel", "procedural"]
 classifiers = ["Development Status :: 3 - Alpha", "Operating System :: OS Independent", "Programming Language :: Python :: 3"]
 dependencies = [
-    "numpy>=1.26",
-    "pillow>=10",
+  "numpy>=1.26",
+  "pillow>=10",
 ]
 
 [project.urls]
@@ -23,7 +23,6 @@ Issues = "https://github.com/josephbarbierdarnal/tinyworld/issues"
 Repository = "https://github.com/josephbarbierdarnal/tinyworld"
 
 [dependency-groups]
-test = ["pytest>=8.3.5"]
 dev = [
   "mkdocstrings-python>=1.16.5",
   "prek>=0.3.2",
@@ -33,6 +32,7 @@ dev = [
   "ty>=1.2.0",
   "zensical>=0.0.67",
 ]
+test = ["pytest>=8.3.5"]
 
 [build-system]
 requires = ["setuptools>=77"]
@@ -45,11 +45,11 @@ python-version = "3.11"
 [tool.ruff]
 target-version = "py311"
 
-[tool.ty.environment]
-python-version = "3.11"
-
 [tool.setuptools.packages.find]
 include = ["tinyworld*"]
 
 [tool.setuptools.package-data]
 tinyworld = ["player.html"]
+
+[tool.ty.environment]
+python-version = "3.11"
