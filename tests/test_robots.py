@@ -11,7 +11,9 @@ from pathlib import Path
 
 import pytest
 
-GOLDEN = json.loads((Path(__file__).parent / "fixtures/robots.json").read_text())
+GOLDEN = json.loads(
+    (Path(__file__).parent / "fixtures/robots.json").read_text(encoding="utf-8")
+)
 
 
 @pytest.mark.parametrize(
@@ -49,7 +51,7 @@ def test_original_game_sheets(name, tmp_path):
         assert hashlib.sha256(rgba.tobytes()).hexdigest() == expected["sheet_sha256"]
         with Image.open(path.with_stem(path.stem + "_emissive")) as mask:
             assert mask.size == tuple(expected["sheet_size"])
-        metadata = json.loads(path.with_suffix(".json").read_text())
+        metadata = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
         assert metadata["frames"] == expected["frames"]
         assert metadata["fps"] == expected["fps"]
         assert metadata["loop"] == expected["loop"]

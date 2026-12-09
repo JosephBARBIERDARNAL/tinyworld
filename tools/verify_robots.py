@@ -73,6 +73,8 @@ def verify(afterward, output):
             f"{name}: {len(original.CLIPS)} clips match original frames, masks, and committed sheets",
             flush=True,
         )
-    (output / "original-digests.json").write_text(json.dumps(records, indent=2) + "\n")
+    (output / "original-digests.json").write_text(
+        json.dumps(records, indent=2) + "\n", encoding="utf-8"
+    )
     print(f"Verified {count} original frames exactly", flush=True)
     return records

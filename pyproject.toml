@@ -42,6 +42,9 @@ build-backend = "setuptools.build_meta"
 project-includes = ["tinyworld"]
 python-version = "3.11"
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
 [tool.ruff]
 target-version = "py311"
 

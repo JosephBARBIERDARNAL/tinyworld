@@ -118,7 +118,7 @@ def snapshot(project, family, backend):
 def _snapshot_worker(project, family, backend, output):
     records = snapshot(project, family, backend)
     (output / f"{family}-{backend}.json").write_text(
-        json.dumps(records, indent=2) + "\n"
+        json.dumps(records, indent=2) + "\n", encoding="utf-8"
     )
 
 
@@ -143,8 +143,12 @@ def verify(afterward, output, *, family=None):
             worker.join()
             if worker.exitcode != 0:
                 raise RuntimeError(f"{name}/{backend} verification process failed")
-        original = json.loads((output / f"{name}-original.json").read_text())
-        actual = json.loads((output / f"{name}-tinyworld.json").read_text())
+        original = json.loads(
+            (output / f"{name}-original.json").read_text(encoding="utf-8")
+        )
+        actual = json.loads(
+            (output / f"{name}-tinyworld.json").read_text(encoding="utf-8")
+        )
         if actual != original:
             mismatch = [clip for clip in original if original[clip] != actual.get(clip)]
             raise AssertionError(f"Pixel mismatch in {name}: {mismatch}")
@@ -153,5 +157,7 @@ def verify(afterward, output, *, family=None):
             f"PASS {name}: {totals[name]} frames match RGBA and emissive masks exactly",
             flush=True,
         )
-    (output / "summary.json").write_text(json.dumps(totals, indent=2) + "\n")
+    (output / "summary.json").write_text(
+        json.dumps(totals, indent=2) + "\n", encoding="utf-8"
+    )
     return totals

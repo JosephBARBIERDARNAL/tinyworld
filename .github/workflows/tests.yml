@@ -30,6 +30,6 @@ jobs:
       - name: Install package and tests
         run: uv sync --locked --no-dev --group test
       - name: Run unit tests
-        run: uv run --locked --no-dev --group test python -m pytest
+        run: uv run --locked --no-dev --group test python -X warn_default_encoding -W error::EncodingWarning -m pytest
       - name: Build wheel and source distribution
         run: uv build
