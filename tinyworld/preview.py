@@ -4,10 +4,6 @@ from __future__ import annotations
 
 import base64
 import io
-import json
-import tempfile
-import webbrowser
-from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageColor
@@ -28,34 +24,3 @@ def _png(array):
     data = io.BytesIO()
     Image.fromarray(array).save(data, format="PNG")
     return "data:image/png;base64," + base64.b64encode(data.getvalue()).decode("ascii")
-
-
-def preview(animation, path, *, scale, background, open_browser):
-    frames = animation.render()
-    composite(frames[0], scale, background)
-    rgba = np.concatenate([f.rgba for f in frames], axis=1)
-    glow = rgba.copy()
-    glow[..., 3] *= np.concatenate([f.emissive for f in frames], axis=1)
-    options = {
-        "width": animation.size[0],
-        "height": animation.size[1],
-        "frames": animation.frames,
-        "fps": animation.fps,
-        "loop": animation.loop,
-        "scale": scale,
-        "background": ImageColor.getrgb(background),
-        "image": _png(rgba),
-        "glow": _png(glow),
-    }
-    template = Path(__file__).with_name("player.html").read_text(encoding="utf-8")
-    html = template.replace("/*OPTIONS*/", json.dumps(options))
-    if path is None:
-        with tempfile.NamedTemporaryFile(
-            suffix=".html", prefix="tinyworld-", delete=False
-        ) as handle:
-            path = Path(handle.name)
-    path = Path(path).resolve()
-    path.write_text(html, encoding="utf-8")
-    if open_browser:
-        webbrowser.open(path.as_uri())
-    return path

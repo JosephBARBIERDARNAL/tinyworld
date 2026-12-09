@@ -89,21 +89,6 @@ def test_export_sheet_mask_crop_metadata_and_gif(tmp_path):
         assert duration == 250
 
 
-def test_preview_is_standalone_and_opens_only_when_requested(tmp_path, monkeypatch):
-    opened = []
-    monkeypatch.setattr("webbrowser.open", opened.append)
-    animation = Animation(lambda c, t: None, size=(2, 2))
-    path = animation.preview(tmp_path / "preview.html", scale=5, open_browser=False)
-    html = path.read_text()
-    assert not opened
-    assert "data:image/png;base64," in html
-    assert "/*OPTIONS*/" not in html
-    assert 'id="seek"' in html and "requestAnimationFrame" in html
-    assert "https://" not in html
-    animation.preview(path)
-    assert opened == [path.as_uri()]
-
-
 @pytest.mark.parametrize(
     "factory",
     [

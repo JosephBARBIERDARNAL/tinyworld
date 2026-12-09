@@ -2,7 +2,7 @@
 
 Procedurally generate pixel art, animations & friends
 
-![](./example.gif)
+![](./images/example.gif)
 
 <br>
 
@@ -49,16 +49,18 @@ idle = Animation(
     loop=True,
 )
 
-idle.preview()  # Opens a standalone HTML player
-idle.save_sheet("idle.png")  # Transparent horizontal strip, native pixels
-idle.save_gif("idle.gif")  # Enlarged preview
+idle.save_sheet("idle.png")
 ```
 
-The player supports pause, frame stepping, scrubbing, zoom, speed, background color and optional glow. Space toggles playback; arrow keys step. Save a shareable preview without opening it:
+![](./images/idle.png)
 
-```python
-idle.preview("idle.html", scale=6, open_browser=False)
+Or as GIF:
+
+```py
+idle.save_gif("idle.gif")
 ```
+
+![](./images/idle.gif)
 
 <br>
 

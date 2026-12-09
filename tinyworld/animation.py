@@ -217,7 +217,7 @@ class Animation:
             )
         return Path(path)
 
-    def save_gif(self, path, *, scale=4, background="#121424"):
+    def save_gif(self, path, *, scale=2, background="#121424"):
         """Save an opaque, nearest-neighbor preview. GIF timing has 10 ms precision."""
         if self.fps > 100:
             raise ValueError(
@@ -246,11 +246,3 @@ class Animation:
             **options,
         )
         return Path(path)
-
-    def preview(self, path=None, *, scale=4, background="#121424", open_browser=True):
-        """Write a standalone player with playback, stepping, zoom and glow."""
-        from .preview import preview
-
-        return preview(
-            self, path, scale=scale, background=background, open_browser=open_browser
-        )
